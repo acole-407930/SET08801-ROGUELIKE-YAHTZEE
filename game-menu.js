@@ -1,3 +1,4 @@
+// Main menu - Game screen - Game over & Modal - Music functionality
 const openHowTo1 = document.getElementById("openHowTo1");
 const openHowTo2 = document.getElementById("openHowTo2");
 const openLeaderbrd = document.getElementById("openLeaderbrd");
@@ -17,8 +18,14 @@ const gameOverScreen = document.getElementById("gameOverScreen");
 const final_score = document.getElementById("final_score");
 const mainMenuBtn = document.getElementById("mainMenuBtn");
 
+const game_music = document.getElementById("game-music");
+const muteToggle = document.getElementById("muteToggle");
+
 startgame.addEventListener("click", () => {
   startNewGame();
+
+  game_music.volume = 0.3;
+  game_music.play();
 
   menuScreen.classList.add("hidden");
   gameOverScreen.classList.add("hidden");
@@ -62,4 +69,8 @@ document.querySelectorAll(".close-modal").forEach(button => {
     settings_modal.classList.add("hidden");
     leaderboard_modal.classList.add("hidden");
   });
+});
+
+muteToggle.addEventListener("change", () => {
+  game_music.muted = muteToggle.checked;
 });
