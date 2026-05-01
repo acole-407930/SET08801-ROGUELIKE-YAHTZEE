@@ -1,0 +1,140 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roguelike Yahtzee</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <section id="menuScreen" class="screen">
+
+    <img src="Game images/rogyahtzee.png" alt="Roguelike Yahtzee logo" class="title-logo">
+
+    <p>A roguelike dice game of combos, candies, and risky rolls.</p>
+
+    <button id="startgame">Play</button>
+    <button id="openHowTo1">How to Play</button>
+    <button id="openLeaderbrd">Leaderboard</button>
+    <button id="openSettings1">Settings</button>
+
+  </section>
+
+  <main id="gameScreen" class="game hidden">
+
+    <img src="Game images/rogyahtzee.png" alt="Roguelike Yahtzee logo" class="title-logo small-logo">
+
+    <section class="dice-board">
+
+      <aside class="left-panel">
+        <h2>Candies / Buffs</h2>
+        <ul id="modifier-list"></ul>
+      </aside>
+
+      <section class="center-panel">
+        <h2>Dice Tray</h2>
+
+        <section id="diceTray" class="dice-tray"></section>
+
+        <div class="game-buttons">
+          <button id="rolldice">Roll Dice</button>
+          <button id="score-dice">Score Points</button>
+          <button id="openHowTo2">How to Play</button>
+          <button id="openSettings2">Settings</button>
+          <button id="rage-quit">Quit</button>
+        </div>
+
+        <p id="comboText">Roll to begin.</p>
+      </section>
+
+      <aside class="right-panel">
+        <h2>Score vs Goal</h2>
+
+        <section class="game-status">
+          <p>Round: <span id="round">1</span></p>
+          <p>Score: <span id="score">0</span></p>
+          <p>Goal: <span id="goal">100</span></p>
+          <p>Rolls Left: <span id="rolls-left">10</span></p>
+        </section>
+
+        <section id="shop" class="shop hidden">
+          <h2>Shop</h2>
+          <p>Buy a candy!</p>
+          <div id="shopOptions"></div>
+        </section>
+      </aside>
+
+    </section>
+  </main>
+
+  <section id="gameOverScreen" class="screen hidden">
+    <h1>Game Over</h1>
+    <p>Final Score: <span id="final_score">0</span></p>
+    <button id="mainMenuBtn">Main Menu</button>
+  </section>
+
+  <div id="how-to-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>How to Play</h2>
+
+      <p>
+        You get 10 rolls to reach the target score. If you cannot reach the score before
+        your rolls run out, the run is over.
+      </p>
+
+      <p>
+        Each round raises the score goal. If you complete a round, the shop opens and you
+        can buy candies that improve your gameplay as the game gets harder.
+      </p>
+
+      <ul>
+        <li>Yahtzee: all five dice match</li>
+        <li>Four of a Kind: four dice match</li>
+        <li>Full House: three matching dice and one pair</li>
+        <li>Three of a Kind: three dice match</li>
+        <li>Chance: total of all dice</li>
+      </ul>
+
+      <button class="close-modal">Close</button>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Settings</h2>
+
+      <label>
+        <input type="checkbox" id="muteToggle">
+        Mute Audio
+      </label>
+
+      <button class="close-modal">Close</button>
+    </div>
+  </div>
+
+  <div id="leaderboard-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Leaderboard</h2>
+      <ol id="leaderboard-list"></ol>
+      <button class="close-modal">Close</button>
+    </div>
+  </div>
+
+<footer id="colophon">
+ <p>Aiden Coleman<br/>
+    40733930@live.napier.ac.uk<br/>
+    Project 2 - RogueLike Yahtzee Release 1.05v<br/>
+</p>
+<p>SET08801 - WEB TECHNOLOGIES - Dr. Zakwan Jaroucheh</p>
+</footer>
+
+  <script src="shop-modifiers.js"></script>
+  <script src="scoring.js"></script>
+  <script src="dice-engine.js"></script>
+  <script src="game-menu.js"></script>
+
+</body>
+</html>

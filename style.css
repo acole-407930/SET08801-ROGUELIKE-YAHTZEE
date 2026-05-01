@@ -1,0 +1,197 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #17111f;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.screen {
+  width: 500px;
+  background: #241832;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.screen h1 {
+  font-size: 48px;
+}
+
+.title-logo {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+
+.small-logo {
+  max-width: 320px;
+}
+
+.game {
+  width: 1000px;
+  background: #241832;
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: grid;
+  place-items: center;
+}
+
+.modal-content {
+  background: #241832;
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  width: 360px;
+  max-width: 90%;
+}
+
+.modal-content ul {
+  text-align: left;
+}
+
+.dice-board {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.left-panel,
+.center-panel,
+.right-panel {
+  background: #332044;
+  border: 2px solid #5b456b;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 420px;
+}
+
+.left-panel h2,
+.center-panel h2,
+.right-panel h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.game-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #241832;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.dice-tray {
+  min-height: 240px;
+  background: #241832;
+  border: 2px solid #5b456b;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.die {
+  width: 60px;
+  height: 60px;
+  background: white;
+  color: #17111f;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.die.locked {
+  background: #ffd166;
+}
+
+.game-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 16px;
+  margin: 6px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.shop {
+  margin-top: 20px;
+  padding: 16px;
+  background: #241832;
+  border-radius: 12px;
+}
+
+.modifier-card {
+  background: #fff;
+  color: #17111f;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.modifier-card:hover {
+  transform: scale(1.02);
+}
+
+#modifier-list {
+  list-style: none;
+  padding: 0;
+}
+
+#modifier-list li {
+  background: #241832;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+#colophon {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: white;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+@media (max-width: 850px) {
+  .game {
+    width: 95%;
+  }
+
+  .dice-board {
+    grid-template-columns: 1fr;
+  }
+}
